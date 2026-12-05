@@ -45,13 +45,19 @@ foreach ($rule in Get-NetFirewallRule -PolicyStore ActiveStore -Enabled True -Di
     if ($ports.Protocol -notin @('TCP', '6', 'Any') -or !(Includes-Port $ports.LocalPort)) { continue }
     $app = $rule | Get-NetFirewallApplicationFilter
     $program = [Environment]::ExpandEnvironmentVariables($app.Program)
-    if ($program -notin @('Any', $AppPath) -or $app.Package -ne 'Any') { continue }
+    if ($program -notin @('Any', $AppPath)) { continue }
     $service = $rule | Get-NetFirewallServiceFilter
     if ($service.Service -ne 'Any') { continue }
+    # Rules limited to another Windows account (such as a sandbox user) do not apply to this app.
+    $security = $rule | Get-NetFirewallSecurityFilter
+    if ([string]$security.LocalUser -ne 'Any') { continue }
     if ($rule.Action -eq 'Block') {
         $block = $true
         continue
     }
+    # Windows does not report the package of packaged apps, so a program-less allow rule
+    # may belong to another app. Only a rule for this executable confirms access.
+    if ($program -ne $AppPath) { continue }
     $scope = $rule | Get-NetFirewallAddressFilter
     $alias = $rule | Get-NetFirewallInterfaceFilter
     $type = $rule | Get-NetFirewallInterfaceTypeFilter
