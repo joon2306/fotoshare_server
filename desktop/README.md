@@ -16,7 +16,7 @@ Opening Fotoshare Server again from the Start menu brings the running server's w
 
 The `/pair` page and `/pair/qr.png` also remain available in a browser on this PC, as in the Python server.
 
-Setup requests administrator approval to allow inbound TCP for the installed Fotoshare executable from the local subnet on Private networks. Installation is per-user, and the rule covers custom booth ports as well as the default port. Uninstall requests approval to remove the rule for that installation. The Problems panel reports network and firewall issues if Windows declines or overrides the rule. Mark trusted booth Wi-Fi as Private so phones can connect.
+Setup requests administrator approval to allow inbound TCP for the installed Fotoshare executable from the local subnet on every network profile (Private, Public and Domain). Installation is per-user, and the rule covers custom booth ports as well as the default port. Uninstall requests approval to remove the rule for that installation. The Problems panel reports network and firewall issues if Windows declines or overrides the rule. The booth Wi-Fi can stay Public: devices still need the pairing QR code, and guest links use random tokens.
 
 ## Build
 

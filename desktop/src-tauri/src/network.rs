@@ -156,20 +156,13 @@ pub fn monitor(host: &str, port: u16, mut update: impl FnMut(NetworkWarnings)) {
     let mut checking = false;
     loop {
         let tick = Instant::now();
-        let mut profile_warning = None;
+        let profile_warning: Option<String> = None;
         let mut other = Vec::new();
         let mut profile_check = None;
         match local_ip(host) {
             Some(address) if cfg!(windows) => match windows_profile(address) {
-                Ok(profile) => {
-                    if profile.0 != "Private" {
-                        profile_warning = Some(format!(
-                            "Network '{}' is {}. Open Windows Settings, select the booth network, and set its network profile to Private so phones can connect.",
-                            profile.1, profile.0,
-                        ));
-                    }
-                    profile_check = Some((address, profile));
-                }
+                // The firewall rule covers every network profile, so a Public booth network needs no warning.
+                Ok(profile) => profile_check = Some((address, profile)),
                 Err(error) => other.push(error),
             },
             Some(_) => {}
