@@ -1,0 +1,5 @@
+/target
+/gen
+binaries/*.exe
+binaries/ffmpeg-LICENSE.txt
+binaries/ffmpeg-README.txt

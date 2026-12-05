@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fotoshare Server</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Fotoshare Server</h1>
+      <p class="muted" id="version"></p>
+    </div>
+    <span class="chip" id="state">Starting</span>
+  </header>
+
+  <main>
+    <section class="card wide">
+      <h2>Active event</h2>
+      <div id="active-events"><p class="muted">No event in progress</p></div>
+    </section>
+
+    <section class="card wide" id="captured" hidden>
+      <h2>Captured videos</h2>
+      <div id="video-groups"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Connected apps</h2>
+      <ul class="compact-list" id="connected-apps"></ul>
+      <p class="muted" id="no-connected-apps">No apps connected</p>
+    </section>
+
+    <section class="card pairing">
+      <h2>Pair a device</h2>
+      <p class="muted">Scan this code in the Saver or Reader app while the phone is on the booth Wi-Fi.</p>
+      <div class="qr" id="qr"><span class="muted">Join the booth Wi-Fi to generate a pairing code.</span></div>
+      <p class="address" id="address"></p>
+      <button id="renew" type="button">Renew pairing code</button>
+      <p class="muted small">Renewing stops new devices from pairing with the old code. Paired devices keep working.</p>
+      <details id="manage-pairings">
+        <summary>Manage pairings</summary>
+        <ul class="compact-list" id="pairings"></ul>
+        <p class="muted" id="no-pairings" hidden>No devices paired yet.</p>
+      </details>
+    </section>
+
+    <section class="card album">
+      <h2>Album</h2>
+      <dl>
+        <dt>Folder</dt><dd id="album-path"></dd>
+        <dt>Free space</dt><dd id="free"></dd>
+        <dt>Updated</dt><dd id="updated"></dd>
+      </dl>
+      <button id="open-log-folder" type="button" disabled>Open log folder</button>
+      <p class="muted small path" id="log-path"></p>
+      <label id="win-start-label" hidden><input type="checkbox" id="win-start"> Start Fotoshare Server when I sign in</label>
+    </section>
+
+    <section class="card problems wide" id="problems-card" hidden>
+      <h2>Problems</h2>
+      <p id="network-warning" role="status" hidden></p>
+      <ul id="problems" hidden></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

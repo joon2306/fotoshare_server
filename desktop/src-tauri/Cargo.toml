@@ -1,0 +1,47 @@
+[package]
+name = "fotoshare-desktop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8"
+base64 = { version = "0.23.1", default-features = false, features = ["std"] }
+caseless = "0.2.2"
+chrono = { version = "0.4.45", features = ["serde"] }
+fs4 = "1.1.1"
+futures = "0.3.34"
+getrandom = "0.4.3"
+if-addrs = "0.15.0"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+log = "0.4"
+mdns-sd = "0.22.1"
+qrcode = { version = "0.15.0", default-features = false, features = ["image", "svg"] }
+rusqlite = { version = "0.43.0", features = ["bundled", "functions"] }
+same-file = "1.0.6"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = { version = "0.11.3", default-features = false }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-log = "2"
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-util = { version = "0.7.20", features = ["io"] }
+unicode-normalization = "0.1.26"
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-single-instance = "2.5.5"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Networking_WinSock",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tokio = { version = "1.54.1", features = ["test-util"] }
+tower = { version = "0.5", features = ["util"] }
